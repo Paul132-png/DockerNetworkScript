@@ -52,7 +52,7 @@ function up() {
 
 function down() {
 	docker rm -f r1 r2 client1 client2 web db
-	docker network rm LAN1 LAN2
+	docker network rm LAN1 LAN2 LINK
 }
 
 function traffic() {
