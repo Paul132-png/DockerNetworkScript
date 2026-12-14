@@ -78,14 +78,16 @@ function up() {
 
 
 	docker run -itd --rm --name dns --network LAN2 --ip 20.20.20.22 \
-		--cap-add NET_ADMIN quay.io/4km3/dnsmasq
+		--cap-add NET_ADMIN quay.io/4km3/dnsmasq --conf-file=/dev/null \
+		--listen-address 20.20.20.22 --no-resolv --server=8.8.8.8 \
+		--log-queries --log-facility=-
 	docker exec dns ip route add 10.10.10.0/24 via 20.20.20.2
 	docker exec dns ip route add 172.16.1.0/24 via 20.20.20.2
 
 }
 
 function down() {
-	docker rm -f r1 r2 r3 client1 client2 web db
+	docker rm -f r1 r2 r3 client1 client2 web db dns
 	docker network rm -f LAN1 LAN2 LAN3 LINK12 LINK23 LINK13
 }
 
