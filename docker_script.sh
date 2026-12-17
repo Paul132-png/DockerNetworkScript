@@ -93,7 +93,7 @@ function up() {
 }
 
 function down() {
-	docker rm -f r1 r2 r3 client1 client2 web db dns
+	docker rm -f r1 r2 r3 client1 client2 client3 web db dns
 	docker network rm -f LAN1 LAN2 LAN3 LINK12 LINK23 LINK13
 }
 
