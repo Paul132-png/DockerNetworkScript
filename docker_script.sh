@@ -60,6 +60,12 @@ function up() {
 	docker exec client2 sh -c 'echo "nameserver 20.20.20.22" > /etc/resolv.conf'
 
 
+	docker run -itd --name client3 --network LAN3 \
+                --cap-add NET_ADMIN nicolaka/netshoot
+        docker exec client3 ip route add 20.20.20.0/24 via 172.16.1.2
+        docker exec client3 ip route add 10.10.10.0/24 via 172.16.1.2
+        docker exec client3 sh -c 'echo "nameserver 20.20.20.22" > /etc/resolv.conf'
+
 
 	docker run -itd --name web --network LAN2 --ip 20.20.20.20 \
 		--cap-add NET_ADMIN --dns=20.20.20.100 nginx:alpine
@@ -96,12 +102,14 @@ function traffic() {
 
 	docker exec -d client1 sh -c 'while true; do wget -qO- http://20.20.20.20 >/dev/null; sleep 3; done'
 	docker exec -d client2 sh -c 'while true; do ping -c 2 20.20.20.21 >/dev/null; sleep 2; done'
+	docker exec -d client3 sh -c 'while true; do nslookup google.com >/dev/null; sleep 4; done'
 }
 
 
 function stop_traffic(){
 	docker exec client1 pkill -f 'while true'
 	docker exec client2 pkill -f  'while true'
+	docker exec client3 pkill -f 'while true'
 }
 
 
